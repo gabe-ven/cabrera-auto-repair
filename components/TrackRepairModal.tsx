@@ -1,32 +1,31 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { X, Car, MapPin, Phone, Clock } from "lucide-react";
-import type { TicketStatus } from "./AdminSection/types/admin";
 
 type Phase = "lookup" | "loading" | "found" | "not_found";
 
-const STATUS_CONFIG: Record<TicketStatus, { label: string; message: string; step: number }> = {
-  received:   { label: "Received",   message: "We've got your vehicle on our schedule. We'll review it shortly and reach out with any questions.", step: 1 },
-  reviewing:  { label: "Reviewing",  message: "Our technician is reviewing your vehicle now. We'll have a diagnosis and estimate for you soon.", step: 2 },
-  in_repair:  { label: "In Repair",  message: "Your vehicle is in the bay — our team is actively working on it. We'll call when it's ready.", step: 3 },
-  ready:      { label: "Ready!",     message: "Your vehicle is ready for pickup! Stop by anytime during business hours.", step: 4 },
-  completed:  { label: "Completed",  message: "Service complete. Thank you for choosing Center City Auto Repair!", step: 4 },
+const STATUS_MAP: Record<string, { label: string; message: string; step: number }> = {
+  new:       { label: "Received",  message: "Received — we'll be in touch soon", step: 1 },
+  reviewing: { label: "Reviewing", message: "Under Review — our mechanic is looking at it", step: 2 },
+  in_repair: { label: "In Repair", message: "In Progress — your car is being worked on", step: 3 },
+  ready:     { label: "Ready!",    message: "Ready for Pickup!", step: 4 },
+  completed: { label: "Completed", message: "Completed", step: 4 },
 };
 
-const ACTIVE_STATUSES: TicketStatus[] = ["received", "reviewing", "in_repair", "ready"];
+const ACTIVE_STATUSES = ["new", "reviewing", "in_repair", "ready"];
 
 interface TicketResult {
-  id: string;
-  status: TicketStatus;
-  year: string;
-  make: string;
-  model: string;
-  licensePlate: string | null;
-  issues: string[];
-  assignedTo: string | null;
-  appointmentDate: string | null;
-  appointmentTime: string | null;
-  customerName: string;
+  ticket_number: string;
+  status: string;
+  notes?: string;
+  year?: string;
+  make?: string;
+  model?: string;
+  licensePlate?: string | null;
+  issues?: string[];
+  assignedTo?: string | null;
+  appointmentDate?: string | null;
+  appointmentTime?: string | null;
 }
 
 export function TrackRepairModal({ onClose }: { onClose: () => void }) {
@@ -35,42 +34,33 @@ export function TrackRepairModal({ onClose }: { onClose: () => void }) {
   const [contact, setContact] = useState("");
   const [ticket, setTicket] = useState<TicketResult | null>(null);
   const [error, setError] = useState("");
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => {
-    return () => { if (pollRef.current) clearInterval(pollRef.current); };
-  }, []);
+  useEffect(() => {}, []);
 
   async function lookup() {
-    if (!ticketId.trim() || !contact.trim()) { setError("Please enter your ticket ID and email or phone."); return; }
+    if (!ticketId.trim() || !contact.trim()) { setError("Please enter your ticket ID and phone number."); return; }
     setError("");
     setPhase("loading");
     try {
-      const res = await fetch("/api/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ticketId: ticketId.trim().toUpperCase(), contact: contact.trim() }),
+      const params = new URLSearchParams({
+        ticket_number: ticketId.trim().toUpperCase(),
+        phone: contact.trim(),
+        shop_id: process.env.NEXT_PUBLIC_SHOP_ID ?? 'cabrera-auto-repair',
       });
-      const data = await res.json();
-      if (!data.found) { setPhase("not_found"); return; }
-      setTicket(data.ticket);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/api/tickets/status?${params}`
+      );
+      if (res.status === 404) { setPhase("not_found"); return; }
+      const json = await res.json();
+      const data = json.data ?? json;
+      setTicket(data);
       setPhase("found");
-      if (ACTIVE_STATUSES.includes(data.ticket.status)) {
-        pollRef.current = setInterval(async () => {
-          const r2 = await fetch("/api/track", {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ticketId: ticketId.trim().toUpperCase(), contact: contact.trim() }),
-          });
-          const d2 = await r2.json();
-          if (d2.found) setTicket(d2.ticket);
-        }, 20000);
-      }
     } catch {
       setPhase("not_found");
     }
   }
 
-  const config = ticket ? STATUS_CONFIG[ticket.status] : null;
+  const config = ticket ? (STATUS_MAP[ticket.status] ?? { label: ticket.status, message: ticket.status, step: 1 }) : null;
   const vehicleLabel = ticket ? [ticket.year, ticket.make, ticket.model].filter(Boolean).join(" ") : "";
 
   return (
@@ -99,11 +89,12 @@ export function TrackRepairModal({ onClose }: { onClose: () => void }) {
                 />
               </div>
               <div>
-                <label className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1 block">Email or Last 7 Digits of Phone</label>
+                <label className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-1 block">Phone Number</label>
                 <input
+                  type="tel"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="you@email.com or 5580204"
+                  placeholder="(530) 555-0100"
                   className="w-full px-4 py-3 border border-neutral-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#27bcd9]/40"
                 />
               </div>
@@ -180,13 +171,20 @@ export function TrackRepairModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {/* Issues */}
-              {ticket.issues.length > 0 && (
+              {(ticket.issues ?? []).length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
-                  {ticket.issues.map((issue) => (
+                  {(ticket.issues ?? []).map((issue) => (
                     <span key={issue} className={`px-2 py-1 rounded text-xs font-mono ${
                       config.step >= 3 ? "bg-[#27bcd9]/10 text-[#27bcd9]" : "bg-neutral-100 text-neutral-600"
                     }`}>{issue}</span>
                   ))}
+                </div>
+              )}
+
+              {/* Shop note */}
+              {ticket.notes && (
+                <div className="bg-yellow-50 border-l-4 border-yellow-400 rounded p-3 text-sm text-neutral-700">
+                  {ticket.notes}
                 </div>
               )}
 
@@ -216,7 +214,7 @@ export function TrackRepairModal({ onClose }: { onClose: () => void }) {
                 </div>
               </div>
 
-              <button onClick={() => { setPhase("lookup"); setTicket(null); if (pollRef.current) clearInterval(pollRef.current); }}
+              <button onClick={() => { setPhase("lookup"); setTicket(null); }}
                 className="w-full py-2.5 border border-neutral-200 text-sm text-neutral-500 rounded-lg hover:bg-neutral-50 transition-colors font-mono">
                 Look Up Another Ticket
               </button>
