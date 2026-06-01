@@ -11,11 +11,11 @@ export default function Logo({ variant = 'light', size = 'md' }: { variant?: 'li
   const { w, h } = sizes[size] ?? sizes.md;
   return (
     <Image
-      src="/logo.jpg"
-      alt="Center City Automotive logo"
+      src="/images.jpeg"
+      alt="Cabrera Auto Repair logo"
       width={w}
       height={h}
-      style={{ display: 'block', borderRadius: '50%', objectFit: 'cover' }}
+      style={{ display: 'block', borderRadius: 6, objectFit: 'cover' }}
       priority
     />
   );

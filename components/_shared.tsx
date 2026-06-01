@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 
 export const btnFilledGold: CSSProperties = {
-  background: '#29B9E7', color: '#ffffff', border: '1px solid #29B9E7', borderRadius: 4,
+  background: '#C41E1E', color: '#ffffff', border: '1px solid #C41E1E', borderRadius: 4,
   padding: '11px 18px', fontFamily: "var(--font-barlow),'Barlow Condensed',sans-serif",
   fontWeight: 700, fontSize: 13, letterSpacing: '0.14em', textTransform: 'uppercase',
   cursor: 'pointer', transition: 'transform 180ms, background 180ms',

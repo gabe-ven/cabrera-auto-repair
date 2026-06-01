@@ -12,9 +12,9 @@ export default function RecentlyServicedSection() {
       <div style={{ maxWidth: 1320, margin: '0 auto' }}>
 
         <div className="reveal-up" style={{ textAlign: 'center', marginBottom: 'clamp(28px,5vw,52px)' }}>
-          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#29B9E7', fontSize: 13, fontWeight: 600, letterSpacing: '0.28em', textTransform: 'uppercase', marginBottom: 10 }}>· From the Shop ·</div>
+          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#C41E1E', fontSize: 13, fontWeight: 600, letterSpacing: '0.28em', textTransform: 'uppercase', marginBottom: 10 }}>· From the Shop ·</div>
           <h2 style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(40px,5.5vw,72px)', color: '#FFFFFF', margin: 0, lineHeight: 0.95 }}>Recently Serviced</h2>
-          <p style={{ fontFamily: "'Playfair Display',serif", fontStyle: 'italic', color: 'rgba(255,255,255,0.5)', fontSize: 17, marginTop: 10 }}>Fresh off the lift at Center City.</p>
+          <p style={{ fontFamily: "'Playfair Display',serif", fontStyle: 'italic', color: 'rgba(255,255,255,0.5)', fontSize: 17, marginTop: 10 }}>Fresh off the lift at Cabrera Auto Repair.</p>
         </div>
 
         <div className="recent-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 10, overflow: 'hidden' }}>
@@ -31,25 +31,25 @@ export default function RecentlyServicedSection() {
               </div>
 
               {/* Card body */}
-              <div style={{ padding: '18px 24px 28px', borderTop: '2px solid #29B9E7', flex: 1 }}>
+              <div style={{ padding: '18px 24px 28px', borderTop: '2px solid #C41E1E', flex: 1 }}>
                 <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 22, color: '#FFFFFF', letterSpacing: '0.01em', marginBottom: 16 }}>{v.name}</div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, paddingBottom: 16, borderBottom: '1px solid rgba(255,255,255,0.08)', marginBottom: 16 }}>
                   <div>
-                    <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#29B9E7', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 4 }}>Mileage</div>
+                    <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#C41E1E', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 4 }}>Mileage</div>
                     <div style={{ fontFamily: 'Inter,sans-serif', fontWeight: 600, fontSize: 15, color: '#FFFFFF' }}>{v.mileage}</div>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#29B9E7', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 4 }}>Service Date</div>
+                    <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#C41E1E', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 4 }}>Service Date</div>
                     <div style={{ fontFamily: 'Inter,sans-serif', fontWeight: 600, fontSize: 15, color: '#FFFFFF' }}>{v.date}</div>
                   </div>
                 </div>
 
-                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#29B9E7', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 10 }}>Services Performed</div>
+                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 10, color: '#C41E1E', letterSpacing: '0.26em', textTransform: 'uppercase', marginBottom: 10 }}>Services Performed</div>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {v.services.map((srv, j) => (
                     <li key={j} style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, color: 'rgba(255,255,255,0.6)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <span style={{ width: 4, height: 4, flexShrink: 0, background: '#29B9E7', borderRadius: '50%' }} />{srv}
+                      <span style={{ width: 4, height: 4, flexShrink: 0, background: '#C41E1E', borderRadius: '50%' }} />{srv}
                     </li>
                   ))}
                 </ul>

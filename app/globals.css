@@ -9,9 +9,15 @@ body {
   overflow-x: hidden;
   margin: 0;
 }
+/* Cabrera palette: red #C41E1E, silver #C0C0C0, black #111 */
+:root {
+  --brand-red:    #C41E1E;
+  --brand-silver: #C0C0C0;
+  --brand-black:  #111111;
+}
 button { font-family: inherit; }
-input:focus, textarea:focus { border-color: #D32F2F !important; }
-::selection { background: #D32F2F; color: #ffffff; }
+input:focus, textarea:focus { border-color: var(--brand-red) !important; }
+::selection { background: var(--brand-red); color: #ffffff; }
 
 /* ── Scroll Reveal ── */
 .reveal-up {

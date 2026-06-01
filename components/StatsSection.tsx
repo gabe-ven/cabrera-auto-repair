@@ -14,7 +14,7 @@ function CountUp({ value, suffix = '', duration = 1400 }: { value: number; suffi
 }
 
 export default function StatsSection() {
-  const stats = [{ value: 38, suffix: '+', label: 'Years of Service' }, { value: 4.9, suffix: '★', label: 'Average Rating' }, { value: 500, suffix: '+', label: 'Customer Reviews' }];
+  const stats = [{ value: 12, suffix: '+', label: 'Years Serving Woodland' }, { value: 4.9, suffix: '★', label: 'Average Rating' }, { value: 500, suffix: '+', label: 'Happy Customers' }];
   return (
     <section style={{ background: '#111111', padding: 'clamp(24px,4vw,44px) clamp(24px,5vw,80px)', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 40px)', pointerEvents: 'none' }} />
@@ -22,16 +22,17 @@ export default function StatsSection() {
         <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 0 }}>
           {stats.map((s, i) => (
             <div key={i} style={{ padding: 'clamp(16px,3vw,28px) clamp(12px,2.5vw,28px)', borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.08)' : 'none', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} className={`stat-cell stat-cell-${i} reveal-scale delay-${i + 1}`}>
-              <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(44px,6vw,80px)', color: '#29B9E7', lineHeight: 0.9 }}><CountUp value={s.value} suffix={s.suffix} /></div>
+              <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(44px,6vw,80px)', color: '#C41E1E', lineHeight: 0.9 }}><CountUp value={s.value} suffix={s.suffix} /></div>
               <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 12, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 10, fontWeight: 500 }}>{s.label}</div>
             </div>
           ))}
           <div style={{ padding: 'clamp(16px,3vw,28px) clamp(12px,2.5vw,28px)', borderLeft: '1px solid rgba(255,255,255,0.08)', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} className="stat-cell stat-cell-3 reveal-scale delay-4">
             <div style={{ position: 'relative', display: 'inline-block' }}>
-              <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(44px,6vw,80px)', color: '#29B9E7', lineHeight: 0.9 }}>BAR</div>
-              <CheckCircle size={32} style={{ color: '#29B9E7', position: 'absolute', top: -10, right: -36 }} />
+              <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(44px,6vw,80px)', color: '#C41E1E', lineHeight: 0.9 }}>EST.</div>
+              <CheckCircle size={32} style={{ color: '#C41E1E', position: 'absolute', top: -10, right: -36 }} />
             </div>
-            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 12, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 10, fontWeight: 500 }}>Licensed &amp; Certified</div>
+            <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(28px,3.5vw,48px)', color: '#C41E1E', lineHeight: 0.9 }}>2014</div>
+            <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 12, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 10, fontWeight: 500 }}>Woodland, CA</div>
           </div>
         </div>
       </div>

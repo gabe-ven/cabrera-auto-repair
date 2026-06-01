@@ -70,9 +70,9 @@ export default function ServiceRequestWizard({ open, onClose }: { open: boolean;
           <p style={wizardLead}>Pick everything that applies. You can choose more than one.</p>
           <div className="issue-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginTop: 18 }}>
             {ISSUES.map(o => { const sel = issues.includes(o.id); return (
-              <button key={o.id} onClick={() => toggle(o.id)} style={{ display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8,padding:'18px 10px',background:sel?'#EAF8FD':'#FFFFFF',border:`1.5px solid ${sel?'#29B9E7':'#E5E5E5'}`,borderRadius:6,cursor:'pointer',color:sel?'#111111':'#3A3833',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,fontSize:14,letterSpacing:'0.04em',transition:'all 180ms',position:'relative' }}>
-                {sel && <span style={{ position:'absolute',top:6,right:6,width:16,height:16,borderRadius:'50%',background:'#29B9E7',color:'#FFFFFF',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700 }}>✓</span>}
-                <DynamicIcon name={o.icon} size={22} style={{ color: sel?'#29B9E7':'#111111' }} />
+              <button key={o.id} onClick={() => toggle(o.id)} style={{ display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8,padding:'18px 10px',background:sel?'#EAF8FD':'#FFFFFF',border:`1.5px solid ${sel?'#C41E1E':'#E5E5E5'}`,borderRadius:6,cursor:'pointer',color:sel?'#111111':'#3A3833',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,fontSize:14,letterSpacing:'0.04em',transition:'all 180ms',position:'relative' }}>
+                {sel && <span style={{ position:'absolute',top:6,right:6,width:16,height:16,borderRadius:'50%',background:'#C41E1E',color:'#FFFFFF',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700 }}>✓</span>}
+                <DynamicIcon name={o.icon} size={22} style={{ color: sel?'#C41E1E':'#111111' }} />
                 <span>{o.label}</span>
               </button>
             );})}
@@ -102,13 +102,13 @@ export default function ServiceRequestWizard({ open, onClose }: { open: boolean;
       {step === 3 && <>
         <div style={modalBodyStyle}>
           <p style={wizardLead}>Optional — a photo helps our mechanic understand the issue before you arrive.</p>
-          <div onClick={() => fileRef.current?.click()} onDragOver={e=>{e.preventDefault();e.currentTarget.style.borderColor='#29B9E7';e.currentTarget.style.background='#EAF8FD'}} onDragLeave={e=>{e.currentTarget.style.borderColor='#D8CFBC';e.currentTarget.style.background='#F8F8F8'}} onDrop={e=>{e.preventDefault();const list=Array.from(e.dataTransfer.files).slice(0,4).map(f=>({name:f.name,size:f.size}));setFiles(list);e.currentTarget.style.borderColor='#D8CFBC';e.currentTarget.style.background='#F8F8F8';}} style={{ marginTop:16,border:'2px dashed #D8CFBC',borderRadius:8,padding:'40px 20px',background:'#F8F8F8',textAlign:'center',cursor:'pointer',transition:'background 180ms,border-color 180ms' }}>
-            <div style={{ width:52,height:52,borderRadius:'50%',background:'#FFFFFF',border:'1px solid #E5E5E5',display:'inline-flex',alignItems:'center',justifyContent:'center',marginBottom:14 }}><UploadCloud size={24} style={{ color:'#29B9E7' }} /></div>
+          <div onClick={() => fileRef.current?.click()} onDragOver={e=>{e.preventDefault();e.currentTarget.style.borderColor='#C41E1E';e.currentTarget.style.background='#EAF8FD'}} onDragLeave={e=>{e.currentTarget.style.borderColor='#D8CFBC';e.currentTarget.style.background='#F8F8F8'}} onDrop={e=>{e.preventDefault();const list=Array.from(e.dataTransfer.files).slice(0,4).map(f=>({name:f.name,size:f.size}));setFiles(list);e.currentTarget.style.borderColor='#D8CFBC';e.currentTarget.style.background='#F8F8F8';}} style={{ marginTop:16,border:'2px dashed #D8CFBC',borderRadius:8,padding:'40px 20px',background:'#F8F8F8',textAlign:'center',cursor:'pointer',transition:'background 180ms,border-color 180ms' }}>
+            <div style={{ width:52,height:52,borderRadius:'50%',background:'#FFFFFF',border:'1px solid #E5E5E5',display:'inline-flex',alignItems:'center',justifyContent:'center',marginBottom:14 }}><UploadCloud size={24} style={{ color:'#C41E1E' }} /></div>
             <div style={{ fontFamily:"'Barlow Condensed',sans-serif",fontSize:18,fontWeight:600,color:'#111111' }}>Drag &amp; drop a photo or video</div>
-            <div style={{ fontFamily:'Inter,sans-serif',fontSize:13,color:'#666666',marginTop:6 }}>or <span style={{ color:'#29B9E7',fontWeight:600 }}>tap to browse</span></div>
+            <div style={{ fontFamily:'Inter,sans-serif',fontSize:13,color:'#666666',marginTop:6 }}>or <span style={{ color:'#C41E1E',fontWeight:600 }}>tap to browse</span></div>
             <input ref={fileRef} type="file" multiple accept="image/*,video/*" style={{ display:'none' }} onChange={e=>{if(e.target.files)setFiles(Array.from(e.target.files).slice(0,4).map(f=>({name:f.name,size:f.size})));}} />
           </div>
-          {files.length>0 && <div style={{ marginTop:16,display:'flex',flexDirection:'column',gap:8 }}>{files.map((f,i)=><div key={i} style={{ display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:'#FFFFFF',border:'1px solid #E5E5E5',borderRadius:4 }}><File size={16} style={{ color:'#29B9E7' }} /><span style={{ fontFamily:'Inter,sans-serif',fontSize:14,color:'#1A1A1A',flex:1 }}>{f.name}</span><span style={{ fontFamily:'Inter,sans-serif',fontSize:12,color:'#A89F92' }}>{(f.size/1024).toFixed(0)} KB</span></div>)}</div>}
+          {files.length>0 && <div style={{ marginTop:16,display:'flex',flexDirection:'column',gap:8 }}>{files.map((f,i)=><div key={i} style={{ display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:'#FFFFFF',border:'1px solid #E5E5E5',borderRadius:4 }}><File size={16} style={{ color:'#C41E1E' }} /><span style={{ fontFamily:'Inter,sans-serif',fontSize:14,color:'#1A1A1A',flex:1 }}>{f.name}</span><span style={{ fontFamily:'Inter,sans-serif',fontSize:12,color:'#A89F92' }}>{(f.size/1024).toFixed(0)} KB</span></div>)}</div>}
         </div>
         <div style={modalFooterStyle}><button onClick={()=>setStep(4)} style={{ ...btnOutlineNavy,padding:'12px 22px',fontSize:13 }}>Skip</button><button onClick={()=>setStep(4)} style={{ ...btnFilledGold,padding:'12px 22px',fontSize:13 }}>Continue <ArrowRight size={14} style={{marginLeft:8,verticalAlign:'-2px'}} /></button></div>
       </>}
@@ -123,7 +123,7 @@ export default function ServiceRequestWizard({ open, onClose }: { open: boolean;
             <Field label="Email"><input type="email" placeholder="you@example.com" value={contact.email} onChange={e=>setContact({...contact,email:e.target.value})} style={inputStyle} /></Field>
             <Field label="Preferred Contact" full>
               <div style={{ display:'inline-flex',gap:0,border:'1px solid #E5E5E5',borderRadius:4,overflow:'hidden' }}>
-                {['phone','email'].map(m=><button key={m} onClick={()=>setContact({...contact,method:m})} style={{ padding:'10px 22px',background:contact.method===m?'#111111':'#FFFFFF',color:contact.method===m?'#29B9E7':'#111111',border:'none',cursor:'pointer',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:13,letterSpacing:'0.14em',textTransform:'uppercase' }}>{m}</button>)}
+                {['phone','email'].map(m=><button key={m} onClick={()=>setContact({...contact,method:m})} style={{ padding:'10px 22px',background:contact.method===m?'#111111':'#FFFFFF',color:contact.method===m?'#C41E1E':'#111111',border:'none',cursor:'pointer',fontFamily:"'Barlow Condensed',sans-serif",fontWeight:700,fontSize:13,letterSpacing:'0.14em',textTransform:'uppercase' }}>{m}</button>)}
               </div>
             </Field>
             <Field label="Preferred Date (optional)"><input type="date" value={contact.date} onChange={e=>setContact({...contact,date:e.target.value})} style={inputStyle} /></Field>
@@ -143,20 +143,20 @@ export default function ServiceRequestWizard({ open, onClose }: { open: boolean;
       {/* Step 5 — Confirmation */}
       {step === 5 && <>
         <div style={{ ...modalBodyStyle,textAlign:'center',padding:'40px 28px' }}>
-          <div style={{ width:92,height:92,borderRadius:'50%',background:'#29B9E7',boxShadow:'0 0 0 10px rgba(41,185,231,0.16)',display:'inline-flex',alignItems:'center',justifyContent:'center',animation:'pop-check 480ms cubic-bezier(0.16,1,0.3,1) forwards' }}><Check size={50} style={{ color:'#FFFFFF',strokeWidth:3 }} /></div>
+          <div style={{ width:92,height:92,borderRadius:'50%',background:'#C41E1E',boxShadow:'0 0 0 10px rgba(196,30,30,0.16)',display:'inline-flex',alignItems:'center',justifyContent:'center',animation:'pop-check 480ms cubic-bezier(0.16,1,0.3,1) forwards' }}><Check size={50} style={{ color:'#FFFFFF',strokeWidth:3 }} /></div>
           <h3 style={{ fontFamily:"'Bebas Neue',sans-serif",fontSize:42,color:'#111111',margin:'24px 0 10px',lineHeight:1 }}>We've got your request.</h3>
           <p style={{ fontFamily:'Inter,sans-serif',fontSize:15,color:'#666666',maxWidth:460,margin:'0 auto',lineHeight:1.6 }}>Our team will review your request and reach out shortly with a quote and next steps.</p>
-          <div style={{ display:'inline-block',marginTop:22,padding:'10px 18px',background:'#EAF8FD',border:'1px solid #29B9E7',borderRadius:30,fontFamily:'ui-monospace,"SF Mono",Menlo,monospace',fontSize:14,fontWeight:700,color:'#111111',letterSpacing:'0.06em' }}>{ticket}</div>
+          <div style={{ display:'inline-block',marginTop:22,padding:'10px 18px',background:'#EAF8FD',border:'1px solid #C41E1E',borderRadius:30,fontFamily:'ui-monospace,"SF Mono",Menlo,monospace',fontSize:14,fontWeight:700,color:'#111111',letterSpacing:'0.06em' }}>{ticket}</div>
           <div style={{ marginTop:36,padding:'22px 24px',background:'#F5F5F5',borderRadius:8,border:'1px solid #E5E5E5',textAlign:'left' }}>
-            <div style={{ fontFamily:"'Barlow Condensed',sans-serif",color:'#29B9E7',fontSize:11,fontWeight:700,letterSpacing:'0.28em',textTransform:'uppercase',marginBottom:14 }}>What happens next?</div>
+            <div style={{ fontFamily:"'Barlow Condensed',sans-serif",color:'#C41E1E',fontSize:11,fontWeight:700,letterSpacing:'0.28em',textTransform:'uppercase',marginBottom:14 }}>What happens next?</div>
             {['Our mechanic reviews your request',"We'll contact you with a quote and estimated time","Drop off your car and we'll handle the rest"].map((s,i)=>(
               <div key={i} style={{ display:'flex',gap:14,padding:'8px 0' }}>
-                <div style={{ width:26,height:26,borderRadius:'50%',background:'#111111',color:'#29B9E7',fontFamily:"'Bebas Neue',sans-serif",fontSize:16,lineHeight:1,display:'inline-flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}>{i+1}</div>
+                <div style={{ width:26,height:26,borderRadius:'50%',background:'#111111',color:'#C41E1E',fontFamily:"'Bebas Neue',sans-serif",fontSize:16,lineHeight:1,display:'inline-flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}>{i+1}</div>
                 <div style={{ fontFamily:'Inter,sans-serif',fontSize:14,color:'#3A3833',paddingTop:4 }}>{s}</div>
               </div>
             ))}
           </div>
-          <a href="https://maps.google.com/?q=1180+Olive+Drive+Davis+CA+95616" target="_blank" rel="noopener" style={{ display:'inline-flex',alignItems:'center',gap:8,marginTop:22,fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,fontSize:13,letterSpacing:'0.14em',textTransform:'uppercase',color:'#111111',textDecoration:'none',borderBottom:'2px solid #29B9E7',paddingBottom:4 }}><MapPin size={14} style={{ color:'#29B9E7' }} />1180 Olive Drive, Davis, CA 95616</a>
+          <a href="https://maps.google.com/?q=1180+Olive+Drive+Davis+CA+95616" target="_blank" rel="noopener" style={{ display:'inline-flex',alignItems:'center',gap:8,marginTop:22,fontFamily:"'Barlow Condensed',sans-serif",fontWeight:600,fontSize:13,letterSpacing:'0.14em',textTransform:'uppercase',color:'#111111',textDecoration:'none',borderBottom:'2px solid #C41E1E',paddingBottom:4 }}><MapPin size={14} style={{ color:'#C41E1E' }} />1180 Olive Drive, Davis, CA 95616</a>
         </div>
         <div style={modalFooterStyle}><span /><button onClick={() => { reset(); onClose(); }} style={{ ...btnFilledGold,padding:'12px 22px',fontSize:13 }}>Done</button></div>
       </>}

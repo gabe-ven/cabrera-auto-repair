@@ -6,16 +6,16 @@ import Logo from './Logo';
 import { btnFilledGold, btnOutlineNavy } from './_shared';
 
 const SERVICES = [
-  { icon: 'droplets', label: 'Oil & Fluid Change' },
-  { icon: 'wind', label: 'Smog Check & Repair' },
-  { icon: 'zap', label: 'Electronic Tune-Up' },
-  { icon: 'circle-slash', label: 'Brake Service' },
-  { icon: 'refresh-cw', label: 'Tire & Wheel Balancing' },
-  { icon: 'battery', label: 'Battery & Electrical' },
-  { icon: 'settings', label: 'Engine Work' },
+  { icon: 'droplets', label: 'Oil Changes' },
+  { icon: 'circle-slash', label: 'Brake Repair' },
+  { icon: 'settings', label: 'Engine Repair' },
+  { icon: 'refresh-cw', label: 'Transmission Repair' },
+  { icon: 'scan-line', label: 'Vehicle Diagnostics' },
+  { icon: 'wrench', label: 'General Auto Repair' },
+  { icon: 'shield-check', label: 'Preventive Maintenance' },
+  { icon: 'globe', label: 'Domestic & Import Service' },
   { icon: 'thermometer', label: 'AC & Heating' },
-  { icon: 'layers', label: 'Lube Service' },
-  { icon: 'scan-line', label: 'Diagnostics' },
+  { icon: 'battery', label: 'Battery & Electrical' },
 ];
 const LINKS = [
   { id: 'home', label: 'HOME' },
@@ -46,25 +46,25 @@ export default function Navbar({ onSchedule, onTrack }: { onSchedule: () => void
     <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: '#FFFFFF', borderBottom: '1px solid #E5E5E5', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
       <div style={{ maxWidth: 1440, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 24px', gap: 20 }}>
         <a href="#home" onClick={e => { e.preventDefault(); scrollTo('home'); }} style={{ textDecoration: 'none', flexShrink: 0 }}><Logo variant="light" size="sm" /></a>
-        <a href="tel:5307580204" className="nav-phone" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 4, textDecoration: 'none', color: '#111111', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 17, letterSpacing: '0.04em', flexShrink: 0 }}>
-          <Phone size={16} style={{ color: '#29B9E7' }} />(530) 758-0204
+        <a href="tel:5306611899" className="nav-phone" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 4, textDecoration: 'none', color: '#111111', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 17, letterSpacing: '0.04em', flexShrink: 0 }}>
+          <Phone size={16} style={{ color: '#C41E1E' }} />(530) 661-1899
         </a>
         <ul className="nav-links" style={{ display: 'flex', gap: 28, listStyle: 'none', margin: 0, padding: 0, alignItems: 'center', flex: 1, justifyContent: 'center' }}>
           {LINKS.map(l => (
             <li key={l.id} onMouseEnter={l.dropdown ? openMenu : undefined} onMouseLeave={l.dropdown ? closeMenu : undefined} style={{ position: 'relative' }}>
-              <a href={`#${l.id}`} onClick={e => { e.preventDefault(); scrollTo(l.id); }} style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', color: activeSection === l.id ? '#29B9E7' : '#333333', padding: '20px 2px', display: 'inline-flex', alignItems: 'center', gap: 4, borderBottom: activeSection === l.id ? '2px solid #29B9E7' : '2px solid transparent', transition: 'color 180ms' }}>
+              <a href={`#${l.id}`} onClick={e => { e.preventDefault(); scrollTo(l.id); }} style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', color: activeSection === l.id ? '#C41E1E' : '#333333', padding: '20px 2px', display: 'inline-flex', alignItems: 'center', gap: 4, borderBottom: activeSection === l.id ? '2px solid #C41E1E' : '2px solid transparent', transition: 'color 180ms' }}>
                 {l.label}{l.dropdown && <ChevronDown size={14} />}
               </a>
               {l.dropdown && openServices && (
                 <div onMouseEnter={openMenu} onMouseLeave={closeMenu} style={{ position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)', background: '#FFFFFF', padding: 16, borderRadius: 6, boxShadow: '0 12px 40px rgba(0,0,0,0.14)', border: '1px solid #E5E5E5', minWidth: 540, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, zIndex: 100 }}>
                   {SERVICES.map((s, i) => (
                     <a key={i} href="#services" onClick={e => { e.preventDefault(); scrollTo('services'); }} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', background: '#F9F9F9', border: '1px solid #F0F0F0', borderRadius: 4, color: '#222222', fontFamily: "'Barlow Condensed',sans-serif", fontSize: 14, fontWeight: 500, letterSpacing: '0.04em', textDecoration: 'none', transition: 'background 180ms, border-color 180ms' }}
-                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(41,185,231,0.06)'; e.currentTarget.style.borderColor = 'rgba(41,185,231,0.2)'; }}
+                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(196,30,30,0.06)'; e.currentTarget.style.borderColor = 'rgba(196,30,30,0.2)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = '#F9F9F9'; e.currentTarget.style.borderColor = '#F0F0F0'; }}>
-                      <span style={{ width: 28, height: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(41,185,231,0.1)', borderRadius: 4 }}>
-                        <DynamicIcon name={s.icon} size={15} style={{ color: '#29B9E7' }} />
+                      <span style={{ width: 28, height: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(196,30,30,0.1)', borderRadius: 4 }}>
+                        <DynamicIcon name={s.icon} size={15} style={{ color: '#C41E1E' }} />
                       </span>
-                      {s.label}<ChevronRight size={13} style={{ marginLeft: 'auto', color: '#29B9E7', opacity: 0.5 }} />
+                      {s.label}<ChevronRight size={13} style={{ marginLeft: 'auto', color: '#C41E1E', opacity: 0.5 }} />
                     </a>
                   ))}
                 </div>
@@ -83,7 +83,7 @@ export default function Navbar({ onSchedule, onTrack }: { onSchedule: () => void
       {mobileOpen && (
         <div style={{ borderTop: '1px solid #E5E5E5', background: '#FFFFFF', padding: '12px 24px 20px' }}>
           {LINKS.map(l => <a key={l.id} href={`#${l.id}`} onClick={e => { e.preventDefault(); scrollTo(l.id); }} style={{ display: 'block', padding: '14px 0', borderBottom: '1px solid #F0F0F0', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#111111', textDecoration: 'none' }}>{l.label}</a>)}
-          <a href="tel:5307580204" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 14, padding: '12px 14px', background: '#F5F5F5', borderRadius: 4, color: '#111111', textDecoration: 'none', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 17 }}><Phone size={16} style={{ color: '#29B9E7' }} />(530) 758-0204</a>
+          <a href="tel:5306611899" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 14, padding: '12px 14px', background: '#F5F5F5', borderRadius: 4, color: '#111111', textDecoration: 'none', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 17 }}><Phone size={16} style={{ color: '#C41E1E' }} />(530) 661-1899</a>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
             <button onClick={() => { setMobileOpen(false); onTrack(); }} style={{ ...btnOutlineNavy, padding: '14px 18px', fontSize: 14 }}>TRACK MY CAR</button>
             <button onClick={() => { setMobileOpen(false); onSchedule(); }} style={{ ...btnFilledGold, padding: '14px 18px', fontSize: 14 }}>SCHEDULE SERVICE</button>

@@ -5,25 +5,23 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Placeholder from './Placeholder';
 
 const SERVICES = [
-  { file: 'service-oil-change.png',  name: 'Oil & Fluid Change',             popular: true  },
-  { file: 'service-smog-check.png',  name: 'Smog Check & Repair',            popular: true  },
-  { file: 'service-tune-up.png',     name: 'Electronic Tune-Up',             popular: true  },
-  { file: 'service-brakes.png',      name: 'Brake Service',                  popular: true  },
-  { file: 'service-tires.png',       name: 'Tire Service & Wheel Balancing', popular: true  },
-  { file: 'service-battery.png',     name: 'Battery & Electrical',           popular: false },
-  { file: 'service-engine.png',      name: 'Engine Work',                    popular: false },
-  { file: 'service-ac.png',          name: 'AC & Heating',                   popular: false },
-  { file: 'service-lube.png',        name: 'Lube Service',                   popular: true  },
-  { file: 'service-fluids.png',      name: 'Fluid Service',                  popular: false },
-  { file: 'service-diagnostics.png', name: 'Diagnostics',                    popular: false },
+  { file: 'service-oil-change.png',  name: 'Oil Changes',               popular: true  },
+  { file: 'service-brakes.png',      name: 'Brake Repair',              popular: true  },
+  { file: 'service-engine.png',      name: 'Engine Repair',             popular: true  },
+  { file: 'service-tune-up.png',     name: 'Transmission Repair',       popular: true  },
+  { file: 'service-diagnostics.png', name: 'Vehicle Diagnostics',       popular: true  },
+  { file: 'service-lube.png',        name: 'Preventive Maintenance',    popular: false },
+  { file: 'service-battery.png',     name: 'Battery & Electrical',      popular: false },
+  { file: 'service-ac.png',          name: 'AC & Heating',              popular: false },
+  { file: 'service-fluids.png',      name: 'Import & Domestic Service', popular: false },
 ];
 
 const N = SERVICES.length;
 
-const SPREAD_X  = [0, 280, 490, 650, 775, 870];
-const ROTATE_Y  = [0,  25,  45,  58,  68,  75];
-const SCALE_VAL = [1.0, 0.84, 0.72, 0.62, 0.52, 0.43];
-const OPACITY   = [1.0, 0.85, 0.65, 0.45, 0.28, 0.14];
+const SPREAD_X  = [0, 280, 490, 650, 775];
+const ROTATE_Y  = [0,  25,  45,  58,  68];
+const SCALE_VAL = [1.0, 0.84, 0.72, 0.62, 0.52];
+const OPACITY   = [1.0, 0.85, 0.65, 0.45, 0.28];
 
 function getOffset(index: number, active: number): number {
   let diff = index - active;
@@ -57,14 +55,14 @@ export default function ServicesSection() {
       }}>
         <div style={{
           fontFamily: "'Barlow Condensed', sans-serif",
-          color: '#29B9E7', fontSize: 13, fontWeight: 600,
+          color: '#C41E1E', fontSize: 13, fontWeight: 600,
           letterSpacing: '0.28em', textTransform: 'uppercase',
           marginBottom: 12,
           display: 'inline-flex', alignItems: 'center', gap: 16,
         }}>
-          <span style={{ width: 40, height: 1, background: '#29B9E7', display: 'inline-block' }} />
+          <span style={{ width: 40, height: 1, background: '#C41E1E', display: 'inline-block' }} />
           What We Do
-          <span style={{ width: 40, height: 1, background: '#29B9E7', display: 'inline-block' }} />
+          <span style={{ width: 40, height: 1, background: '#C41E1E', display: 'inline-block' }} />
         </div>
         <h2 style={{
           fontFamily: "'Bebas Neue', sans-serif",
@@ -74,7 +72,7 @@ export default function ServicesSection() {
         <p style={{
           fontFamily: 'Inter, sans-serif', color: '#777777',
           fontSize: 16, marginTop: 12, lineHeight: 1.55,
-        }}>Complete auto care — all under one trusted roof.</p>
+        }}>Complete auto care for all makes and models — all under one trusted roof.</p>
       </div>
 
       <div style={{
@@ -96,8 +94,8 @@ export default function ServicesSection() {
             height: 'clamp(52px, 5.5vw, 72px)',
             borderRadius: '50%',
             background: '#111111',
-            border: '2px solid rgba(41,185,231,0.5)',
-            color: '#29B9E7',
+            border: '2px solid rgba(196,30,30,0.5)',
+            color: '#C41E1E',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer',
             boxShadow: '0 8px 28px rgba(0,0,0,0.35)',
@@ -105,13 +103,13 @@ export default function ServicesSection() {
           }}
           onMouseEnter={e => {
             const b = e.currentTarget;
-            b.style.background = '#29B9E7'; b.style.color = '#fff';
-            b.style.borderColor = '#29B9E7'; b.style.transform = 'translateY(-50%) scale(1.1)';
+            b.style.background = '#C41E1E'; b.style.color = '#fff';
+            b.style.borderColor = '#C41E1E'; b.style.transform = 'translateY(-50%) scale(1.1)';
           }}
           onMouseLeave={e => {
             const b = e.currentTarget;
-            b.style.background = '#111111'; b.style.color = '#29B9E7';
-            b.style.borderColor = 'rgba(41,185,231,0.5)'; b.style.transform = 'translateY(-50%) scale(1)';
+            b.style.background = '#111111'; b.style.color = '#C41E1E';
+            b.style.borderColor = 'rgba(196,30,30,0.5)'; b.style.transform = 'translateY(-50%) scale(1)';
           }}
         >
           <ChevronLeft size={30} strokeWidth={2.5} />
@@ -124,7 +122,7 @@ export default function ServicesSection() {
           {SERVICES.map((s, i) => {
             const offset  = getOffset(i, active);
             const abs     = Math.abs(offset);
-            if (abs > 5) return null;
+            if (abs > 4) return null;
 
             const x        = Math.sign(offset) * SPREAD_X[abs];
             const ry       = -Math.sign(offset) * ROTATE_Y[abs];
@@ -149,7 +147,7 @@ export default function ServicesSection() {
                   zIndex: 100 - abs * 10,
                   transition: 'transform 520ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 520ms',
                   boxShadow: isCenter
-                    ? '0 28px 60px rgba(0,0,0,0.5), 0 0 0 2px rgba(41,185,231,0.5)'
+                    ? '0 28px 60px rgba(0,0,0,0.5), 0 0 0 2px rgba(196,30,30,0.5)'
                     : '0 8px 20px rgba(0,0,0,0.3)',
                   willChange: 'transform, opacity',
                 }}
@@ -175,7 +173,7 @@ export default function ServicesSection() {
                 {isCenter && (
                   <div style={{
                     position: 'absolute', top: 10, left: 10, right: 10, bottom: 10,
-                    border: '1px solid rgba(41,185,231,0.5)',
+                    border: '1px solid rgba(196,30,30,0.5)',
                     borderRadius: 4,
                     clipPath: 'polygon(0 0,28px 0,28px 1px,1px 1px,1px 28px,0 28px,0 100%,28px 100%,28px calc(100% - 1px),1px calc(100% - 1px),1px calc(100% - 28px),0 calc(100% - 28px),0 0,100% 0,100% 28px,calc(100% - 1px) 28px,calc(100% - 1px) 1px,calc(100% - 28px) 1px,calc(100% - 28px) 0,100% 0,100% 100%,calc(100% - 28px) 100%,calc(100% - 28px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 28px),100% calc(100% - 28px))',
                     pointerEvents: 'none',
@@ -185,7 +183,7 @@ export default function ServicesSection() {
                 {s.popular && (
                   <div style={{
                     position: 'absolute', top: 12, right: 12,
-                    background: '#29B9E7',
+                    background: '#C41E1E',
                     color: '#fff',
                     fontFamily: "'Barlow Condensed', sans-serif",
                     fontWeight: 700,
@@ -201,7 +199,7 @@ export default function ServicesSection() {
                 <div style={{
                   position: 'absolute', top: 14, left: 16,
                   fontFamily: "'Bebas Neue', sans-serif",
-                  color: isCenter ? '#29B9E7' : 'rgba(41,185,231,0.5)',
+                  color: isCenter ? '#C41E1E' : 'rgba(196,30,30,0.5)',
                   fontSize: isCenter ? 22 : 16,
                   letterSpacing: '0.05em',
                   transition: 'color 520ms, font-size 520ms',
@@ -233,8 +231,8 @@ export default function ServicesSection() {
             height: 'clamp(52px, 5.5vw, 72px)',
             borderRadius: '50%',
             background: '#111111',
-            border: '2px solid rgba(41,185,231,0.5)',
-            color: '#29B9E7',
+            border: '2px solid rgba(196,30,30,0.5)',
+            color: '#C41E1E',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer',
             boxShadow: '0 8px 28px rgba(0,0,0,0.35)',
@@ -242,13 +240,13 @@ export default function ServicesSection() {
           }}
           onMouseEnter={e => {
             const b = e.currentTarget;
-            b.style.background = '#29B9E7'; b.style.color = '#fff';
-            b.style.borderColor = '#29B9E7'; b.style.transform = 'translateY(-50%) scale(1.1)';
+            b.style.background = '#C41E1E'; b.style.color = '#fff';
+            b.style.borderColor = '#C41E1E'; b.style.transform = 'translateY(-50%) scale(1.1)';
           }}
           onMouseLeave={e => {
             const b = e.currentTarget;
-            b.style.background = '#111111'; b.style.color = '#29B9E7';
-            b.style.borderColor = 'rgba(41,185,231,0.5)'; b.style.transform = 'translateY(-50%) scale(1)';
+            b.style.background = '#111111'; b.style.color = '#C41E1E';
+            b.style.borderColor = 'rgba(196,30,30,0.5)'; b.style.transform = 'translateY(-50%) scale(1)';
           }}
         >
           <ChevronRight size={30} strokeWidth={2.5} />
@@ -266,7 +264,7 @@ export default function ServicesSection() {
           fontSize: 'clamp(28px, 4vw, 48px)',
           color: '#111111', letterSpacing: '0.02em', lineHeight: 1,
         }}>
-          <span style={{ color: '#29B9E7', marginRight: 10 }}>
+          <span style={{ color: '#C41E1E', marginRight: 10 }}>
             {String(active + 1).padStart(2, '0')}.
           </span>
           {activeService.name}
@@ -284,7 +282,7 @@ export default function ServicesSection() {
               style={{
                 width: i === active ? 28 : 7, height: 7,
                 borderRadius: 4, border: 'none', padding: 0,
-                background: i === active ? '#29B9E7' : '#CCCCCC',
+                background: i === active ? '#C41E1E' : '#CCCCCC',
                 cursor: 'pointer',
                 transition: 'width 300ms ease, background 300ms ease',
               }}

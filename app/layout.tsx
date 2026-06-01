@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ["latin"], weight: ["400","500","600","700"], var
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400","700"], style: ["normal","italic"], variable: "--font-playfair", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Center City Auto Repair — Davis, CA",
-  description: "Family-owned auto repair shop on Olive Drive in Davis, CA. Trusted by the community since 1987.",
+  title: "Cabrera Auto Repair — Woodland, CA",
+  description: "Locally owned auto repair shop on E Street in Woodland, CA. Honest mechanics, fair pricing, and bilingual service since 2014.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

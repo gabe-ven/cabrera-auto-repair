@@ -37,7 +37,7 @@ export default function ModalShell({ open, onClose, children, maxWidth = 720 }: 
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
         boxShadow: '0 30px 80px rgba(0,0,0,0.35)',
-        border: '1px solid rgba(41,185,231,0.2)',
+        border: '1px solid rgba(196,30,30,0.2)',
         animation: 'modal-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards',
       }}>
         {children}
@@ -89,7 +89,7 @@ export function ModalHeader({ eyebrow, title, onClose, onBack, step, totalSteps 
             {eyebrow && (
               <div style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
-                color: '#29B9E7',
+                color: '#C41E1E',
                 fontSize: 11, fontWeight: 600,
                 letterSpacing: '0.28em', textTransform: 'uppercase',
               }}>{eyebrow}</div>
@@ -120,12 +120,12 @@ export function ModalHeader({ eyebrow, title, onClose, onBack, step, totalSteps 
             color: '#666666', marginBottom: 8,
           }}>
             <span>Step {step} of {totalSteps}</span>
-            <span style={{ color: '#29B9E7' }}>{Math.round((step / totalSteps) * 100)}%</span>
+            <span style={{ color: '#C41E1E' }}>{Math.round((step / totalSteps) * 100)}%</span>
           </div>
           <div style={{ height: 4, background: '#E5E5E5', borderRadius: 2, overflow: 'hidden' }}>
             <div style={{
               width: `${(step / totalSteps) * 100}%`,
-              height: '100%', background: '#29B9E7',
+              height: '100%', background: '#C41E1E',
               transition: 'width 280ms ease',
             }}></div>
           </div>

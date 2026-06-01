@@ -124,14 +124,14 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
                 transition: 'border-color 220ms, background 220ms',
                 display: 'flex', flexDirection: 'column', gap: 10,
               }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = '#29B9E7'; e.currentTarget.style.background = '#EAF8FD'; }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#C41E1E'; e.currentTarget.style.background = '#EAF8FD'; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#E5E5E5'; e.currentTarget.style.background = '#FFFFFF'; }}>
                 <div style={{ width: 48, height: 48, borderRadius: 8, background: '#111111', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <DynamicIcon name={c.icon} size={22} style={{ color: '#29B9E7' }} />
+                  <DynamicIcon name={c.icon} size={22} style={{ color: '#C41E1E' }} />
                 </div>
                 <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 26, lineHeight: 1, color: '#111111', letterSpacing: '0.01em', marginTop: 6 }}>{c.title}</div>
                 <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 13.5, color: '#666666', lineHeight: 1.5 }}>{c.sub}</div>
-                <div style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color: '#29B9E7', letterSpacing: '0.22em', textTransform: 'uppercase', paddingTop: 10 }}>
+                <div style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 12, color: '#C41E1E', letterSpacing: '0.22em', textTransform: 'uppercase', paddingTop: 10 }}>
                   Track <ArrowRight size={13} />
                 </div>
               </button>
@@ -177,9 +177,9 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
         <>
           <div style={{ ...modalBodyStyle, padding: '28px 26px' }}>
             <div style={{ padding: '14px 16px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 6, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
-              <Car size={22} style={{ color: '#29B9E7' }} />
+              <Car size={22} style={{ color: '#C41E1E' }} />
               <div>
-                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 11, fontWeight: 600, color: '#29B9E7', letterSpacing: '0.22em', textTransform: 'uppercase' }}>Your Vehicle</div>
+                <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 11, fontWeight: 600, color: '#C41E1E', letterSpacing: '0.22em', textTransform: 'uppercase' }}>Your Vehicle</div>
                 <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 17, color: '#111111', marginTop: 2 }}>
                   {oilLookup.plate ? `Plate: ` : ''}
                   <span style={{ fontFamily: 'ui-monospace,monospace', fontWeight: 600 }}>{oilLookup.plate || '—'}</span>
@@ -190,7 +190,7 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
             <CountdownRing seconds={remaining} totalSeconds={45 * 60} />
 
             <div style={{ textAlign: 'center', marginTop: 22, fontFamily: "'Barlow Condensed',sans-serif", fontSize: 16, fontWeight: 600, color: '#111111', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
-              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#29B9E7', marginRight: 10, verticalAlign: '2px', animation: 'pulse-dot 1.6s infinite' }} />
+              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#C41E1E', marginRight: 10, verticalAlign: '2px', animation: 'pulse-dot 1.6s infinite' }} />
               Your car is being serviced
             </div>
 
@@ -201,7 +201,7 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
               <span>Demo state:</span>
               <div style={{ display: 'inline-flex', gap: 6 }}>
                 {[{ id: 'active', label: 'Active' }, { id: 'early', label: 'Early' }, { id: 'delayed', label: 'Delayed' }, { id: 'ready', label: 'Ready' }].map(s => (
-                  <button key={s.id} onClick={() => { if (s.id === 'ready') setFlow('oil-ready'); else setDemoState(s.id); }} style={{ padding: '6px 12px', background: demoState === s.id ? '#111111' : '#FFFFFF', color: demoState === s.id ? '#29B9E7' : '#111111', border: '1px solid #E5E5E5', borderRadius: 3, cursor: 'pointer', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{s.label}</button>
+                  <button key={s.id} onClick={() => { if (s.id === 'ready') setFlow('oil-ready'); else setDemoState(s.id); }} style={{ padding: '6px 12px', background: demoState === s.id ? '#111111' : '#FFFFFF', color: demoState === s.id ? '#C41E1E' : '#111111', border: '1px solid #E5E5E5', borderRadius: 3, cursor: 'pointer', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{s.label}</button>
                 ))}
               </div>
             </div>
@@ -250,7 +250,7 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
               </Field>
             </div>
             <p style={{ fontFamily: 'Inter,sans-serif', fontSize: 12.5, color: '#666666', marginTop: 14, lineHeight: 1.5 }}>
-              Your ticket ID was emailed when you booked. Contact us at <a href="tel:5307580204" style={{ color: '#29B9E7' }}>(530) 758-0204</a> if you need help finding it.
+              Your ticket ID was emailed when you booked. Contact us at <a href="tel:5307580204" style={{ color: '#C41E1E' }}>(530) 758-0204</a> if you need help finding it.
             </p>
           </div>
           <div style={modalFooterStyle}>
@@ -268,7 +268,7 @@ export default function TrackMyCarModal({ open, onClose }: { open: boolean; onCl
       {/* REPAIR LOADING */}
       {flow === 'repair-loading' && (
         <div style={{ ...modalBodyStyle, textAlign: 'center', padding: '60px 28px' }}>
-          <Loader2 size={40} style={{ color: '#29B9E7', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
+          <Loader2 size={40} style={{ color: '#C41E1E', animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           <p style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 16, color: '#666666', letterSpacing: '0.16em', textTransform: 'uppercase', marginTop: 16 }}>Looking up your ticket…</p>
           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
         </div>
@@ -310,9 +310,9 @@ function RepairStatusView({ ticket }: { ticket: TrackResult }) {
     <div style={modalBodyStyle}>
       {/* Vehicle header */}
       <div style={{ padding: '14px 16px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 6, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22 }}>
-        <Car size={22} style={{ color: '#29B9E7' }} />
+        <Car size={22} style={{ color: '#C41E1E' }} />
         <div>
-          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 11, fontWeight: 600, color: '#29B9E7', letterSpacing: '0.22em', textTransform: 'uppercase' }}>
+          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 11, fontWeight: 600, color: '#C41E1E', letterSpacing: '0.22em', textTransform: 'uppercase' }}>
             {ticket.id}
           </div>
           <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 17, color: '#111111', marginTop: 2 }}>
@@ -328,14 +328,14 @@ function RepairStatusView({ ticket }: { ticket: TrackResult }) {
       {/* Stage tracker */}
       <div style={{ position: 'relative', padding: '6px 6px 0', marginBottom: 22 }}>
         <div style={{ position: 'absolute', left: 24, right: 24, top: 24, height: 3, background: '#E5E5E5', borderRadius: 2, zIndex: 0 }} />
-        <div style={{ position: 'absolute', left: 24, top: 24, height: 3, background: '#29B9E7', borderRadius: 2, zIndex: 1, width: `calc(${progressPct * 100}% * (1 - 48px / 100%))`, maxWidth: 'calc(100% - 48px)', transition: 'width 400ms ease' }} />
+        <div style={{ position: 'absolute', left: 24, top: 24, height: 3, background: '#C41E1E', borderRadius: 2, zIndex: 1, width: `calc(${progressPct * 100}% * (1 - 48px / 100%))`, maxWidth: 'calc(100% - 48px)', transition: 'width 400ms ease' }} />
         <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between' }}>
           {STAGES.map((s, i) => {
             const passed = i < stageIdx;
             const isActive = i === stageIdx;
             return (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flex: 1, minWidth: 0 }}>
-                <div style={{ width: 50, height: 50, borderRadius: '50%', background: passed || isActive ? '#29B9E7' : '#FFFFFF', border: `2px solid ${passed || isActive ? '#29B9E7' : '#E5E5E5'}`, color: passed || isActive ? '#111111' : '#AAAAAA', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 280ms', boxShadow: isActive ? '0 0 0 6px rgba(41,185,231,0.2)' : 'none' }}>
+                <div style={{ width: 50, height: 50, borderRadius: '50%', background: passed || isActive ? '#C41E1E' : '#FFFFFF', border: `2px solid ${passed || isActive ? '#C41E1E' : '#E5E5E5'}`, color: passed || isActive ? '#111111' : '#AAAAAA', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 280ms', boxShadow: isActive ? '0 0 0 6px rgba(196,30,30,0.2)' : 'none' }}>
                   {passed ? <Check size={22} style={{ strokeWidth: 3 }} /> : <DynamicIcon name={s.icon} size={20} />}
                 </div>
                 <div style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: isActive ? '#111111' : (passed ? '#333333' : '#AAAAAA'), textAlign: 'center' }}>{s.label}</div>
@@ -346,10 +346,10 @@ function RepairStatusView({ ticket }: { ticket: TrackResult }) {
       </div>
 
       {/* Status message */}
-      <div style={{ background: '#111111', color: '#F5F5F5', borderRadius: 8, padding: '20px 22px', display: 'flex', gap: 14, alignItems: 'flex-start', borderLeft: '4px solid #29B9E7' }}>
-        <DynamicIcon name={active.icon} size={22} style={{ color: '#29B9E7', flexShrink: 0, marginTop: 2 }} />
+      <div style={{ background: '#111111', color: '#F5F5F5', borderRadius: 8, padding: '20px 22px', display: 'flex', gap: 14, alignItems: 'flex-start', borderLeft: '4px solid #C41E1E' }}>
+        <DynamicIcon name={active.icon} size={22} style={{ color: '#C41E1E', flexShrink: 0, marginTop: 2 }} />
         <div>
-          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#29B9E7', fontSize: 11, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', marginBottom: 6 }}>Status update</div>
+          <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#C41E1E', fontSize: 11, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', marginBottom: 6 }}>Status update</div>
           <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 15, lineHeight: 1.55, color: '#F5F5F5' }}>{active.msg}</div>
         </div>
       </div>
@@ -357,7 +357,7 @@ function RepairStatusView({ ticket }: { ticket: TrackResult }) {
       {/* Appointment info */}
       {(ticket.appointmentDate || ticket.appointmentTime) && (
         <div style={{ marginTop: 14, padding: '12px 16px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 6, fontFamily: 'Inter,sans-serif', fontSize: 13.5, color: '#333333' }}>
-          <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#29B9E7', marginRight: 8 }}>Appointment</span>
+          <span style={{ fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C41E1E', marginRight: 8 }}>Appointment</span>
           {ticket.appointmentDate}{ticket.appointmentDate && ticket.appointmentTime ? ' · ' : ''}{ticket.appointmentTime}
         </div>
       )}
@@ -383,17 +383,17 @@ function CountdownRing({ seconds, totalSeconds }: { seconds: number; totalSecond
     <div style={{ width: size, height: size, margin: '0 auto', position: 'relative' }}>
       <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E5E5E5" strokeWidth={stroke} />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#29B9E7" strokeWidth={stroke}
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#C41E1E" strokeWidth={stroke}
           strokeLinecap="round" strokeDasharray={`${dash} ${c - dash}`}
           style={{ transition: 'stroke-dasharray 600ms ease' }} />
       </svg>
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#29B9E7', fontSize: 11, fontWeight: 700, letterSpacing: '0.32em', textTransform: 'uppercase' }}>Time Remaining</div>
+        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#C41E1E', fontSize: 11, fontWeight: 700, letterSpacing: '0.32em', textTransform: 'uppercase' }}>Time Remaining</div>
         <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 56, lineHeight: 1, color: '#111111', letterSpacing: '0.02em', marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 4 }}>
           <span>{String(h).padStart(2, '0')}</span>
-          <span style={{ color: '#29B9E7', fontSize: 38 }}>:</span>
+          <span style={{ color: '#C41E1E', fontSize: 38 }}>:</span>
           <span>{String(m).padStart(2, '0')}</span>
-          <span style={{ color: '#29B9E7', fontSize: 38 }}>:</span>
+          <span style={{ color: '#C41E1E', fontSize: 38 }}>:</span>
           <span>{String(s).padStart(2, '0')}</span>
         </div>
         <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#666666', fontSize: 11, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 4 }}>HH : MM : SS</div>
@@ -405,7 +405,7 @@ function CountdownRing({ seconds, totalSeconds }: { seconds: number; totalSecond
 function ShopCard() {
   return (
     <div style={{ marginTop: 22, padding: '14px 16px', background: '#F5F5F5', border: '1px solid #E5E5E5', borderRadius: 6, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-      <MapPin size={16} style={{ color: '#29B9E7', flexShrink: 0, marginTop: 3 }} />
+      <MapPin size={16} style={{ color: '#C41E1E', flexShrink: 0, marginTop: 3 }} />
       <div>
         <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, color: '#1A1A1A', fontWeight: 500 }}>1180 Olive Drive, Davis, CA 95616</div>
         <a href="tel:5307580204" style={{ fontFamily: 'Inter,sans-serif', fontSize: 13, color: '#666666', textDecoration: 'none' }}>(530) 758-0204</a>

@@ -1,9 +1,9 @@
 'use client';
 
 const CREDENTIALS = [
-  { num: '01', title: 'State Licensed', desc: 'Fully licensed by the State of California Bureau of Automotive Repair.' },
-  { num: '02', title: 'BAR Certified', desc: 'Meeting the highest service and safety standards set by the Bureau of Automotive Repair.' },
-  { num: '03', title: 'Family Owned', desc: 'Locally owned and operated in Davis since 1987. Community is everything to us.' },
+  { num: '01', title: 'Locally Owned', desc: 'Proudly serving Woodland and the surrounding community. We live here too — your neighbors, not a franchise.' },
+  { num: '02', title: 'Bilingual Service', desc: 'We speak English and Spanish so every customer feels comfortable and fully informed about their vehicle.' },
+  { num: '03', title: 'Honest & Reliable', desc: 'New ownership with a renewed focus on transparency. We call before any extra work — no surprises on your bill.' },
 ];
 
 export default function AboutSection() {
@@ -12,11 +12,11 @@ export default function AboutSection() {
 
       {/* Dark intro strip */}
       <div style={{ background: '#0F0F0F', padding: 'clamp(22px,3vw,36px) clamp(24px,5vw,80px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#29B9E7', fontSize: 11, fontWeight: 700, letterSpacing: '0.36em', textTransform: 'uppercase', flexShrink: 0 }}>Our Story</div>
+        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#C41E1E', fontSize: 11, fontWeight: 700, letterSpacing: '0.36em', textTransform: 'uppercase', flexShrink: 0 }}>Our Story</div>
         <p style={{ fontFamily: "'Playfair Display',serif", fontStyle: 'italic', color: 'rgba(255,255,255,0.7)', fontSize: 'clamp(15px,1.5vw,19px)', margin: 0, flex: 1, textAlign: 'center' }}>
-          "Serving Davis families since 1987 — honest work, fair prices, every time."
+          "Serving Woodland families since 2014 — honest work, fair prices, every time."
         </p>
-        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: 'rgba(255,255,255,0.25)', fontSize: 11, fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', flexShrink: 0 }}>Est. 1987</div>
+        <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: 'rgba(255,255,255,0.25)', fontSize: 11, fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', flexShrink: 0 }}>Est. 2014</div>
       </div>
 
       {/* Main content */}
@@ -26,32 +26,38 @@ export default function AboutSection() {
 
             {/* Left — text */}
             <div className="reveal-left">
-              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#29B9E7', fontSize: 11, fontWeight: 700, letterSpacing: '0.36em', textTransform: 'uppercase', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ display: 'block', width: 28, height: 1.5, background: '#29B9E7' }} />
-                Welcome to Center City
+              <div style={{ fontFamily: "'Barlow Condensed',sans-serif", color: '#C41E1E', fontSize: 11, fontWeight: 700, letterSpacing: '0.36em', textTransform: 'uppercase', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span style={{ display: 'block', width: 28, height: 1.5, background: '#C41E1E' }} />
+                Welcome to Cabrera
               </div>
               <h2 style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(52px,7vw,96px)', color: '#111111', margin: '0 0 24px', lineHeight: 0.9, letterSpacing: '0.01em' }}>
                 AUTO REPAIR<br />
-                <span style={{ color: '#29B9E7' }}>DONE RIGHT.</span>
+                <span style={{ color: '#C41E1E' }}>DONE RIGHT.</span>
               </h2>
 
               <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 16, lineHeight: 1.82, color: '#555555', display: 'flex', flexDirection: 'column', gap: 18, marginBottom: 32 }}>
-                <p style={{ margin: 0 }}>At Center City Auto Repair, we work hard to be your one-stop shop for all your automotive needs. We take pride in offering genuine car care and superior customer service to every person who walks through our doors.</p>
-                <p style={{ margin: 0 }}>Our ASE-certified technicians provide high-quality routine care and repairs tailored to each vehicle — with transparency, clear communication, and the attention to detail that keeps our customers coming back year after year.</p>
+                <p style={{ margin: 0 }}>At Cabrera Auto Repair, we work hard to be Woodland's go-to shop for everything your vehicle needs. Under new ownership, we've made customer service and reliable repairs the heart of everything we do.</p>
+                <p style={{ margin: 0 }}>Our experienced technicians handle domestic and import vehicles with equal care — from routine oil changes and brake service to complex engine and transmission repairs. We believe in honest diagnostics, clear communication, and getting it right the first time.</p>
               </div>
 
-              <blockquote style={{ margin: 0, padding: '0 0 0 20px', borderLeft: '3px solid #29B9E7', fontFamily: "'Playfair Display',serif", fontStyle: 'italic', fontSize: 17, color: '#1A1A1A', lineHeight: 1.65 }}>
-                We've been servicing all makes and models since 1987 — honing our craft to perfection.
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 28 }}>
+                {['Honest Mechanics', 'Fair Pricing', 'Fast Turnaround', 'Se Habla Español', 'All Makes & Models'].map((tag, i) => (
+                  <span key={i} style={{ fontFamily: "'Barlow Condensed',sans-serif", fontSize: 12, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '6px 12px', background: 'rgba(196,30,30,0.08)', border: '1px solid rgba(196,30,30,0.25)', borderRadius: 3, color: '#C41E1E' }}>{tag}</span>
+                ))}
+              </div>
+
+              <blockquote style={{ margin: 0, padding: '0 0 0 20px', borderLeft: '3px solid #C41E1E', fontFamily: "'Playfair Display',serif", fontStyle: 'italic', fontSize: 17, color: '#1A1A1A', lineHeight: 1.65 }}>
+                Family-friendly, locally owned, and always straightforward — that's the Cabrera way.
               </blockquote>
             </div>
 
             {/* Right — stacked photos */}
             <div className="reveal-right" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ borderRadius: 10, overflow: 'hidden', aspectRatio: '4/3' }}>
-                <img src="/2022-02-02.jpg" alt="Mechanic working on engine" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <img src="/unnamed (1).webp" alt="Cabrera Auto Repair shop exterior in Woodland, CA" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
               <div style={{ borderRadius: 10, overflow: 'hidden', aspectRatio: '16/9' }}>
-                <img src="/o.jpg" alt="Team servicing vehicle on lift" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <img src="/o.jpg" alt="Cabrera Auto Repair team servicing vehicle on lift" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             </div>
 
@@ -74,10 +80,10 @@ export default function AboutSection() {
                   transition: 'border-color 220ms, background 220ms',
                   cursor: 'default',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.borderTopColor = '#29B9E7'; e.currentTarget.style.background = '#FFFFFF'; }}
+                onMouseEnter={e => { e.currentTarget.style.borderTopColor = '#C41E1E'; e.currentTarget.style.background = '#FFFFFF'; }}
                 onMouseLeave={e => { e.currentTarget.style.borderTopColor = 'transparent'; e.currentTarget.style.background = 'transparent'; }}
               >
-                <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 56, color: '#29B9E7', lineHeight: 1, marginBottom: 10, opacity: 0.22 }}>{c.num}</div>
+                <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 56, color: '#C41E1E', lineHeight: 1, marginBottom: 10, opacity: 0.22 }}>{c.num}</div>
                 <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(20px,2.2vw,28px)', color: '#111111', letterSpacing: '0.02em', marginBottom: 10 }}>{c.title}</div>
                 <p style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, color: '#777777', margin: 0, lineHeight: 1.68 }}>{c.desc}</p>
               </div>
