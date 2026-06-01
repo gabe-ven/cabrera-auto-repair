@@ -19,7 +19,7 @@ export default function HeroSection({ onSchedule }: { onSchedule: () => void }) 
       <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0 }}>
         <div ref={bgRef} style={{ position: 'absolute', inset: '-18% 0 -18% 0', willChange: 'transform' }}>
           <img
-            src="/2022-02-02.jpg"
+            src="/assets/images/hero-cars.png"
             alt="Cabrera Auto Repair shop in Woodland, CA"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
           />

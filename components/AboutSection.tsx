@@ -51,14 +51,9 @@ export default function AboutSection() {
               </blockquote>
             </div>
 
-            {/* Right — stacked photos */}
-            <div className="reveal-right" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ borderRadius: 10, overflow: 'hidden', aspectRatio: '4/3' }}>
-                <img src="/unnamed (1).webp" alt="Cabrera Auto Repair shop exterior in Woodland, CA" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-              </div>
-              <div style={{ borderRadius: 10, overflow: 'hidden', aspectRatio: '16/9' }}>
-                <img src="/o.jpg" alt="Cabrera Auto Repair team servicing vehicle on lift" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-              </div>
+            {/* Right — single photo */}
+            <div className="reveal-right" style={{ borderRadius: 10, overflow: 'hidden', aspectRatio: '4/3' }}>
+              <img src="/unnamed (1).webp" alt="Cabrera Auto Repair shop in Woodland, CA" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
 
           </div>
